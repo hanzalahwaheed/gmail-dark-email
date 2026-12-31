@@ -20,4 +20,8 @@ Click the extension icon, or press Alt+Shift+D, to turn the dark view on or off.
 
 See the [privacy policy](PRIVACY.md).
 
+## License
+
+You can use, change and share this code under the [MIT license](LICENSE).
+
 Gmail is a trademark of Google LLC. This extension is not made or endorsed by Google.
