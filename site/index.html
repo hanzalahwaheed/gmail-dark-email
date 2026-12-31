@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dark Email Body for Gmail™</title>
+  <meta name="description" content="A free browser extension that darkens the open email in Gmail and leaves the rest of Gmail as it is.">
+  <meta name="theme-color" content="#1a1a4a">
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="index.html"><img src="icon.png" alt="" width="40" height="40">Dark Email Body for Gmail™</a>
+    <nav aria-label="Main">
+      <a href="privacy.html">Privacy</a>
+      <a href="https://github.com/hanzalahwaheed/gmail-dark-email">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1><span>Your Gmail is dark.</span> <span>Your emails should be too.</span></h1>
+      <p>This free browser extension darkens the open email and leaves the rest of Gmail as it is.</p>
+      <div class="actions">
+        <!-- Change this link and its text when the Chrome Web Store page is live. -->
+        <a class="button" href="https://github.com/hanzalahwaheed/gmail-dark-email#install-from-this-repository">Install from GitHub</a>
+        <a href="#facts">See what it changes</a>
+      </div>
+    </section>
+
+    <figure class="demo" id="demo">
+      <div class="spill" aria-hidden="true"></div>
+      <div class="window">
+        <div class="tools" aria-hidden="true"><span>Back</span><span>Archive</span><span>Delete</span></div>
+        <div class="stage">
+          <div class="pane darkened" aria-hidden="true">
+            <p class="subject">Your weekend trail guide</p>
+            <p class="from"><b>Trail Notes</b> to me</p>
+            <p class="title">Three short walks near the lake</p>
+            <p>The weather looks clear this weekend. Here are three easy routes, with maps and places to stop for lunch. <span class="link">See all routes</span></p>
+            <img src="trail.svg" alt="" width="940" height="270">
+            <p>Each walk takes less than two hours.</p>
+            <span class="cta">Open the map</span>
+          </div>
+        </div>
+      </div>
+      <figcaption>A sample email, with the same color change that the extension uses. <span id="hint" hidden>Drag the moon to compare it with the original.</span></figcaption>
+    </figure>
+
+    <section class="facts" id="facts">
+      <h2>Only the open email changes</h2>
+      <dl>
+        <div>
+          <dt>Photos look like photos</dt>
+          <dd>Pictures stay close to their original colors.</dd>
+        </div>
+        <div>
+          <dt>Dark emails stay dark</dt>
+          <dd>If a sender already designed a dark email, the extension keeps it.</dd>
+        </div>
+        <div>
+          <dt>It follows your theme</dt>
+          <dd>It works when your system or browser is in dark mode. In light mode, it changes nothing.</dd>
+        </div>
+        <div>
+          <dt>One click turns it off</dt>
+          <dd>If an email looks wrong, click the icon or press <kbd>Alt+Shift+D</kbd> to see the original colors.</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <section class="private">
+    <div>
+      <h2>Your email stays in your browser</h2>
+      <p>The extension looks at the colors of the page to find the light areas. It does not read, save or send the text of your emails, and it makes no network requests.</p>
+      <a href="privacy.html">Read the privacy policy</a>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>Made by Hanzalah Waheed. You can use, change and share the code under the <a href="https://github.com/hanzalahwaheed/gmail-dark-email/blob/main/LICENSE">MIT license</a>.</p>
+    <p>Gmail is a trademark of Google LLC. This extension is not made or endorsed by Google.</p>
+  </footer>
+
+  <script>
+    const demo = document.getElementById("demo");
+    const stage = demo.querySelector(".stage");
+
+    const original = stage.querySelector(".pane").cloneNode(true);
+    original.classList.replace("darkened", "original");
+
+    const range = Object.assign(document.createElement("input"), {
+      type: "range", className: "range", min: 0, max: 100, value: 45,
+    });
+    range.setAttribute("aria-label", "Part of the sample email that shows its original colors");
+
+    const edge = document.createElement("div");
+    edge.className = "edge";
+    edge.innerHTML = '<svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="#5b5bf0"/><path fill="#ffd866" d="M25 14a15 15 0 1 0 17 20A14 14 0 0 1 25 14z"/></svg>';
+
+    const show = () => {
+      demo.style.setProperty("--split", range.value + "%");
+      range.setAttribute("aria-valuetext", range.value + "% original");
+    };
+    range.addEventListener("input", show);
+
+    stage.append(original, range, edge);
+    document.getElementById("hint").hidden = false;
+    show();
+    demo.classList.add("ready");
+  </script>
+</body>
+</html>

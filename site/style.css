@@ -1,0 +1,249 @@
+@property --split {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 45%;
+}
+
+:root {
+  color-scheme: dark;
+  --night: #1a1a4a;
+  --indigo: #5b5bf0;
+  --moon: #ffd866;
+  --ink: #16162a;
+  --haze: #c8c8fd;
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--haze);
+  font: 1.125rem/1.6 "Avenir Next", Avenir, Montserrat, Corbel, "URW Gothic", source-sans-pro, sans-serif;
+  overflow-x: hidden;
+}
+
+h1, h2, dt, strong, .brand { color: #fff; }
+
+h1, h2 {
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+p { margin: 0; text-wrap: pretty; }
+
+a { color: #fff; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 3px solid var(--moon); outline-offset: 4px; border-radius: 4px; }
+
+.bar, main, .foot {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding-block: 1.5rem;
+}
+
+.bar nav { display: flex; gap: 1.5rem; }
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* The icon file has a transparent margin. */
+.brand img { margin: 0 -5px; }
+
+.foot {
+  display: grid;
+  gap: 0.5rem;
+  padding-block: 2rem 3rem;
+  font-size: 1rem;
+}
+
+/* Landing page */
+
+.intro {
+  position: relative;
+  z-index: 1;
+  padding-block: clamp(2.5rem, 7vw, 5.5rem) clamp(2.5rem, 5vw, 4rem);
+}
+
+.intro h1 { font-size: clamp(2.5rem, 7vw, 5.25rem); line-height: 1.02; }
+.intro h1 span { display: block; }
+.intro p { max-width: 36rem; margin-top: 1.5rem; font-size: 1.25rem; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  margin-top: 2rem;
+}
+
+.button {
+  padding: 0.8rem 1.5rem;
+  border-radius: 999px;
+  background: var(--moon);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button:hover { background: #ffe597; }
+
+.demo { position: relative; margin: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .demo.ready { animation: dusk 1.4s cubic-bezier(0.6, 0, 0.2, 1); }
+}
+
+@keyframes dusk { from { --split: 100%; } }
+
+/* The light that the original email throws on the page. */
+.spill {
+  position: absolute;
+  inset: 2rem auto 2rem 0;
+  width: var(--split);
+  background: #fff;
+  filter: blur(80px);
+  opacity: 0.4;
+}
+
+.window {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #2d2d2d;
+}
+
+.tools {
+  display: flex;
+  gap: 1.4rem;
+  padding: 1rem clamp(1.25rem, 5vw, 3.75rem);
+  color: #c4c4c4;
+  font: 1rem/1.5 Arial, sans-serif;
+}
+
+.stage { position: relative; }
+
+.pane {
+  padding: 1.75rem clamp(1.25rem, 5vw, 3.75rem) 2.5rem;
+  background: #fff;
+  color: #222;
+  font: 1.0625rem/1.5 Arial, sans-serif;
+}
+
+.pane > * { margin: 0 0 1.1rem; }
+.pane > :last-child { margin: 0; }
+.pane .subject { font-size: 1.5rem; line-height: 1.25; }
+.pane .from { color: #555; }
+.pane .from b { color: inherit; }
+.pane .title { font-size: clamp(1.5rem, 3.4vw, 2.1rem); font-weight: 700; line-height: 1.2; }
+.pane .link { color: #1a5fd0; text-decoration: underline; }
+.pane img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.pane .cta { display: inline-block; padding: 0.75rem 1.5rem; border-radius: 8px; background: #8fd0ff; color: #111; font-weight: 700; }
+
+/* The same two filters as the extension's dark.css. */
+.pane.darkened { filter: invert(0.9) hue-rotate(180deg); }
+.pane.darkened img { filter: hue-rotate(180deg) invert(1) contrast(1.25); }
+
+.pane.original {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+}
+
+.edge {
+  position: absolute;
+  inset-block: 0;
+  left: var(--split);
+  width: 4px;
+  margin-left: -2px;
+  background: var(--indigo);
+}
+
+.edge svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 56px;
+  height: 56px;
+  translate: -50% -50%;
+  border-radius: 50%;
+}
+
+/* The extra 22px on each side lets the 44px thumb reach both ends. */
+.range {
+  position: absolute;
+  inset: 0 -22px;
+  width: calc(100% + 44px);
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.range::-webkit-slider-thumb { width: 44px; height: 44px; }
+.range::-moz-range-thumb { width: 44px; height: 44px; border: 0; }
+.range:focus-visible ~ .edge svg { outline: 3px solid var(--moon); outline-offset: 3px; }
+.edge { pointer-events: none; }
+
+.demo figcaption { position: relative; max-width: 40rem; margin-top: 1.25rem; color: #fff; font-size: 1rem; }
+
+.facts {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  gap: 2.5rem clamp(2rem, 6vw, 6rem);
+  padding-block: clamp(4.5rem, 10vw, 8rem);
+}
+
+.facts h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; }
+.facts dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem 2.5rem; margin: 0; }
+.facts dt { font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
+.facts dd { margin: 0.4rem 0 0; }
+
+kbd { color: #fff; font: inherit; font-weight: 600; white-space: nowrap; }
+
+.private { background: var(--indigo); color: #fff; }
+
+.private > div {
+  max-width: 76rem;
+  margin-inline: auto;
+  padding: clamp(3rem, 7vw, 5rem) var(--gutter);
+}
+
+.private h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; }
+.private p { max-width: 42rem; margin-block: 1.25rem; font-size: 1.25rem; }
+
+/* Privacy page */
+
+.policy { max-width: 76rem; padding-block: clamp(2.5rem, 7vw, 5rem) 3rem; }
+.policy > * { max-width: 42rem; }
+.policy h1 { max-width: none; font-size: clamp(2.5rem, 6vw, 4.25rem); line-height: 1.05; }
+.policy h2 { margin-top: 2.5rem; font-size: 1.5rem; line-height: 1.3; }
+.policy p { margin-top: 0.6rem; }
+.policy .lead { margin-top: 1.75rem; color: #fff; font-size: 1.25rem; }
+
+@media (max-width: 48rem) {
+  .facts { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 34rem) {
+  .facts dl { grid-template-columns: minmax(0, 1fr); }
+}
