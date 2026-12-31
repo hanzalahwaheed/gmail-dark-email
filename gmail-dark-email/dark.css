@@ -1,0 +1,23 @@
+@media screen and (prefers-color-scheme: dark) {
+  html:not([data-dem-off]) [data-dem-pane] {
+    filter: invert(0.9) hue-rotate(180deg) !important;
+  }
+
+  html:not([data-dem-off]) [data-dem-pane="force"] {
+    background-color: #fff !important;
+  }
+
+  /* contrast(1.25) cancels the contrast that invert(0.9) removes. */
+  html:not([data-dem-off]) [data-dem-pane] :is(img:not([src*="cleardot"]), video, [data-dem-keep]) {
+    filter: hue-rotate(180deg) invert(1) contrast(1.25) !important;
+  }
+
+  /* The glow keeps dark logos with a transparent background readable. */
+  html:not([data-dem-off]) [data-dem-pane] img:not([src*="cleardot"]) {
+    filter: hue-rotate(180deg) invert(1) contrast(1.25) drop-shadow(0 0 0.5px #000) drop-shadow(0 0 0.5px #000) !important;
+  }
+
+  html:not([data-dem-off]) [data-dem-pane] [data-dem-keep] :is(img, video) {
+    filter: none !important;
+  }
+}

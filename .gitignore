@@ -1,0 +1,5 @@
+.claude/
+store/
+test/
+.DS_Store
+*.pem
