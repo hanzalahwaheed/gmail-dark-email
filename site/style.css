@@ -106,8 +106,6 @@ a:focus-visible { outline: 3px solid var(--moon); outline-offset: 4px; border-ra
 
 .button:hover { background: #ffe597; }
 
-.soon { color: var(--moon); font-weight: 600; }
-
 .demo { position: relative; margin: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
